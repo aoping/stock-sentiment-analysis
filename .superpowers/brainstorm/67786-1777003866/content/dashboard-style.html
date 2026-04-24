@@ -1,0 +1,92 @@
+<h2>A股市场情绪监控表 — 整体风格方向</h2>
+<p class="subtitle">这三种风格分别代表不同的设计取向，请选择最符合你预期的那个</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0a0f1e;padding:16px;border-radius:6px;font-family:monospace;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span style="color:#00d4ff;font-size:11px;font-weight:bold;">● A股情绪监控</span>
+        <span style="color:#ffffff44;font-size:10px;">实时 · 14:32:05</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:#ffffff08;border:1px solid #00d4ff33;border-radius:4px;padding:8px;text-align:center;">
+          <div style="color:#00d4ff;font-size:16px;font-weight:bold;">72</div>
+          <div style="color:#ffffff66;font-size:9px;">恐贪指数</div>
+        </div>
+        <div style="background:#ffffff08;border:1px solid #ff6b3533;border-radius:4px;padding:8px;text-align:center;">
+          <div style="color:#ff6b35;font-size:16px;font-weight:bold;">↑1.23%</div>
+          <div style="color:#ffffff66;font-size:9px;">上证涨跌</div>
+        </div>
+        <div style="background:#ffffff08;border:1px solid #39d35333;border-radius:4px;padding:8px;text-align:center;">
+          <div style="color:#39d353;font-size:16px;font-weight:bold;">贪婪</div>
+          <div style="color:#ffffff66;font-size:9px;">市场状态</div>
+        </div>
+      </div>
+      <div style="background:#ffffff06;border-radius:4px;height:40px;display:flex;align-items:center;justify-content:center;">
+        <div style="width:80%;height:3px;background:linear-gradient(to right,#00d4ff,#39d353,#ff6b35);border-radius:2px;"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>暗黑科技风</h3>
+      <p>深色背景 + 高对比度数据 + 霓虹色彩。适合专业交易者，信息密度高，沉浸式体验。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#f8fafc;padding:16px;border-radius:6px;border:1px solid #e2e8f0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span style="color:#1e40af;font-size:11px;font-weight:bold;">A股情绪监控</span>
+        <span style="color:#94a3b8;font-size:10px;">实时更新</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
+        <div style="background:white;border:1px solid #e2e8f0;border-radius:6px;padding:8px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+          <div style="color:#1e40af;font-size:16px;font-weight:bold;">72</div>
+          <div style="color:#94a3b8;font-size:9px;">恐贪指数</div>
+        </div>
+        <div style="background:white;border:1px solid #e2e8f0;border-radius:6px;padding:8px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+          <div style="color:#ef4444;font-size:16px;font-weight:bold;">↑1.23%</div>
+          <div style="color:#94a3b8;font-size:9px;">上证涨跌</div>
+        </div>
+        <div style="background:white;border:1px solid #e2e8f0;border-radius:6px;padding:8px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+          <div style="color:#16a34a;font-size:16px;font-weight:bold;">贪婪</div>
+          <div style="color:#94a3b8;font-size:9px;">市场状态</div>
+        </div>
+      </div>
+      <div style="background:#f1f5f9;border-radius:4px;height:40px;display:flex;align-items:center;justify-content:center;">
+        <div style="width:80%;height:4px;background:linear-gradient(to right,#3b82f6,#10b981,#ef4444);border-radius:2px;"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>简洁专业风</h3>
+      <p>浅色背景 + 卡片布局 + 金融配色。信息清晰，适合日常使用和分享，对眼睛友好。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:linear-gradient(135deg,#1a1f35 0%,#16213e 50%,#0d1b2a 100%);padding:16px;border-radius:6px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span style="color:#e2e8f0;font-size:11px;font-weight:bold;">A股情绪监控</span>
+        <span style="color:#64748b;font-size:10px;">14:32:05</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:10px;backdrop-filter:blur(10px);">
+          <div style="color:#f1f5f9;font-size:18px;font-weight:bold;">72 <span style="font-size:10px;color:#94a3b8;">贪婪</span></div>
+          <div style="color:#64748b;font-size:9px;margin-top:2px;">恐贪指数</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:10px;backdrop-filter:blur(10px);">
+          <div style="color:#fb923c;font-size:18px;font-weight:bold;">↑1.23%</div>
+          <div style="color:#64748b;font-size:9px;margin-top:2px;">上证综指</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:6px;height:36px;display:flex;align-items:center;padding:0 10px;">
+        <div style="flex:1;height:3px;background:linear-gradient(to right,#6366f1,#8b5cf6,#fb923c);border-radius:2px;opacity:0.8;"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>暗色高级感</h3>
+      <p>深色磨砂玻璃质感 + 柔和色彩 + 精致层次。介于专业与美观之间，适合长时间查看。</p>
+    </div>
+  </div>
+
+</div>

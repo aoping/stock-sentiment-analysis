@@ -20,9 +20,10 @@ class HistoryRepo:
                 """
                 SELECT date, value FROM market_history
                 WHERE indicator = ?
-                ORDER BY date ASC
+                ORDER BY date DESC
                 LIMIT ?
                 """,
                 (indicator, days),
             ).fetchall()
-        return [{"date": r["date"], "value": r["value"]} for r in rows]
+        # reverse to return chronological order for charts
+        return [{"date": r["date"], "value": r["value"]} for r in reversed(rows)]

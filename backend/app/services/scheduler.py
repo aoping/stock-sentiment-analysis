@@ -18,7 +18,7 @@ def _build_snapshot() -> dict:
     stale = False
 
     indices = {}
-    for code, key in [("sh000001", "sh"), ("sz399001", "sz"), ("sz399006", "cyb")]:
+    for code, key in [("000001", "sh"), ("399001", "sz"), ("399006", "cyb")]:
         data = ak_client.fetch_index_quote(code)
         indices[key] = data or {"current": 0.0, "change_pct": 0.0}
         if data is None:
@@ -29,7 +29,7 @@ def _build_snapshot() -> dict:
     margin = ak_client.fetch_margin() or {"balance": 0.0, "change": 0.0, "unit": "亿元"}
     breadth = ak_client.fetch_advance_decline() or {"advance": 0, "decline": 0, "ratio": 0.5}
 
-    sh_history = ak_client.fetch_index_history("sh000001", days=30)
+    sh_history = ak_client.fetch_index_history("000001", days=30)
     rsi_14 = 50.0
     macd_signal = "中性"
     vol_today = 0.0
@@ -90,6 +90,51 @@ def _build_snapshot() -> dict:
     return snapshot
 
 
+def _seed_history() -> None:
+    """启动时用历史数据回填 SQLite，让折线图有初始数据。只写入 SQLite 中尚不存在的日期。"""
+    logger.info("开始回填历史数据...")
+    try:
+        import ta
+        import pandas as pd
+
+        # 用上证指数历史回填 rsi_14
+        sh_hist = ak_client.fetch_index_history("000001", days=90)
+        if len(sh_hist) >= 14:
+            closes = [h["value"] for h in sh_hist]
+            vols = [h.get("volume", 0) for h in sh_hist]
+            s = pd.Series(closes)
+            rsi_series = ta.momentum.RSIIndicator(close=s, window=14).rsi()
+            for i, h in enumerate(sh_hist):
+                rsi_val = float(rsi_series.iloc[i])
+                if not pd.isna(rsi_val):
+                    repo.insert("rsi_14", h["date"], round(rsi_val, 1))
+            logger.info(f"rsi_14 回填完成，{len(sh_hist)} 条")
+
+        # 用融资融券历史回填 margin
+        import akshare as ak
+        margin_df = ak.macro_china_market_margin_sh()
+        if margin_df is not None and not margin_df.empty:
+            margin_df = margin_df.tail(90)
+            for _, row in margin_df.iterrows():
+                date_str = str(row.get("日期", ""))[:10]
+                balance = float(row.get("融资融券余额", 0) or 0) / 1e8
+                if date_str and balance > 0:
+                    repo.insert("margin", date_str, round(balance, 2))
+            logger.info(f"margin 回填完成，{len(margin_df)} 条")
+
+        # 用 stock_hsgt_hist_em 有效段回填 north_flow
+        north_hist = ak_client.fetch_north_flow_history(days=90)
+        for h in north_hist:
+            repo.insert("north_flow", h["date"], h["value"])
+        if north_hist:
+            logger.info(f"north_flow 回填完成，{len(north_hist)} 条")
+        else:
+            logger.info("north_flow 无有效历史数据（akshare 接口已失效），依赖实时累积")
+
+    except Exception as e:
+        logger.warning(f"历史数据回填失败: {e}")
+
+
 def refresh_snapshot() -> None:
     logger.info("开始刷新市场快照...")
     try:
@@ -105,6 +150,8 @@ def get_cached_snapshot() -> dict | None:
 
 
 def start_scheduler() -> BackgroundScheduler:
+    _seed_history()
+    refresh_snapshot()
     scheduler = BackgroundScheduler()
     scheduler.add_job(refresh_snapshot, "interval", seconds=30, id="market_refresh")
     scheduler.start()

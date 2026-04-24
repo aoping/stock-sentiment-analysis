@@ -1,0 +1,157 @@
+<h2>仪表板布局设计</h2>
+<p class="subtitle">请选择你偏好的页面布局结构</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0a0f1e;padding:12px;border-radius:6px;font-size:9px;color:#ffffff88;">
+      <!-- Nav -->
+      <div style="background:#0d1421;border:1px solid #00d4ff22;border-radius:4px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="color:#00d4ff;font-weight:bold;font-size:10px;">● A股情绪监控</span>
+        <span style="color:#ffffff44;font-size:9px;">14:32:05 · 自动刷新中</span>
+      </div>
+      <!-- Top KPI Row -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;">
+        <div style="background:#ffffff08;border:1px solid #00d4ff33;border-radius:4px;padding:6px;text-align:center;">
+          <div style="color:#00d4ff;font-size:13px;font-weight:bold;">72</div>
+          <div style="color:#ffffff44;font-size:8px;">恐贪指数</div>
+        </div>
+        <div style="background:#ffffff08;border:1px solid #ff6b3533;border-radius:4px;padding:6px;text-align:center;">
+          <div style="color:#ff6b35;font-size:13px;font-weight:bold;">↑1.23%</div>
+          <div style="color:#ffffff44;font-size:8px;">上证</div>
+        </div>
+        <div style="background:#ffffff08;border:1px solid #39d35333;border-radius:4px;padding:6px;text-align:center;">
+          <div style="color:#39d353;font-size:13px;font-weight:bold;">+17.8亿</div>
+          <div style="color:#ffffff44;font-size:8px;">北向资金</div>
+        </div>
+        <div style="background:#ffffff08;border:1px solid #a78bfa33;border-radius:4px;padding:6px;text-align:center;">
+          <div style="color:#a78bfa;font-size:13px;font-weight:bold;">87↑/12↓</div>
+          <div style="color:#ffffff44;font-size:8px;">涨跌停</div>
+        </div>
+      </div>
+      <!-- Main chart area -->
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-bottom:8px;">
+        <div style="background:#ffffff06;border:1px solid #ffffff11;border-radius:4px;padding:8px;height:60px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="color:#00d4ff;font-size:8px;">恐贪指数走势 (30天)</div>
+          <div style="height:30px;display:flex;align-items:flex-end;gap:2px;">
+            <div style="flex:1;background:#00d4ff33;height:40%;border-radius:1px;"></div>
+            <div style="flex:1;background:#00d4ff33;height:55%;border-radius:1px;"></div>
+            <div style="flex:1;background:#00d4ff33;height:45%;border-radius:1px;"></div>
+            <div style="flex:1;background:#00d4ff33;height:70%;border-radius:1px;"></div>
+            <div style="flex:1;background:#00d4ff33;height:60%;border-radius:1px;"></div>
+            <div style="flex:1;background:#00d4ff44;height:80%;border-radius:1px;"></div>
+            <div style="flex:1;background:#00d4ff66;height:85%;border-radius:1px;"></div>
+            <div style="flex:1;background:#00d4ff88;height:90%;border-radius:1px;"></div>
+          </div>
+        </div>
+        <div style="background:#ffffff06;border:1px solid #ffffff11;border-radius:4px;padding:8px;height:60px;">
+          <div style="color:#a78bfa;font-size:8px;margin-bottom:4px;">市场宽度</div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <div style="flex:2341;background:#39d353;height:8px;border-radius:2px 0 0 2px;"></div>
+            <div style="flex:1023;background:#ff6b35;height:8px;border-radius:0 2px 2px 0;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:3px;">
+            <span style="color:#39d353;font-size:7px;">涨 2341</span>
+            <span style="color:#ff6b35;font-size:7px;">跌 1023</span>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom row -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+        <div style="background:#ffffff06;border:1px solid #ffffff11;border-radius:4px;padding:6px;">
+          <div style="color:#fb923c;font-size:8px;margin-bottom:3px;">北向资金走势</div>
+          <div style="height:20px;display:flex;align-items:flex-end;gap:1px;">
+            <div style="flex:1;background:#39d35366;height:60%;border-radius:1px;"></div>
+            <div style="flex:1;background:#ff6b3566;height:40%;border-radius:1px;"></div>
+            <div style="flex:1;background:#39d35366;height:80%;border-radius:1px;"></div>
+            <div style="flex:1;background:#39d35366;height:70%;border-radius:1px;"></div>
+            <div style="flex:1;background:#39d35388;height:90%;border-radius:1px;"></div>
+          </div>
+        </div>
+        <div style="background:#ffffff06;border:1px solid #ffffff11;border-radius:4px;padding:6px;">
+          <div style="color:#60a5fa;font-size:8px;margin-bottom:3px;">融资融券余额</div>
+          <div style="height:20px;display:flex;align-items:flex-end;gap:1px;">
+            <div style="flex:1;background:#60a5fa44;height:50%;border-radius:1px;"></div>
+            <div style="flex:1;background:#60a5fa44;height:65%;border-radius:1px;"></div>
+            <div style="flex:1;background:#60a5fa55;height:70%;border-radius:1px;"></div>
+            <div style="flex:1;background:#60a5fa66;height:80%;border-radius:1px;"></div>
+            <div style="flex:1;background:#60a5fa77;height:85%;border-radius:1px;"></div>
+          </div>
+        </div>
+        <div style="background:#ffffff06;border:1px solid #ffffff11;border-radius:4px;padding:6px;">
+          <div style="color:#34d399;font-size:8px;margin-bottom:3px;">RSI / 波动率</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
+            <span style="color:#34d399;font-size:10px;font-weight:bold;">58.3</span>
+            <span style="color:#ffffff44;font-size:7px;">RSI</span>
+            <span style="color:#fb923c;font-size:10px;font-weight:bold;">18.5%</span>
+            <span style="color:#ffffff44;font-size:7px;">HV20</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — 全屏仪表板</h3>
+      <p>顶部 KPI 数字行 + 中部大图表 + 底部细节图表。信息密度最高，一屏尽览所有指标。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0a0f1e;padding:12px;border-radius:6px;font-size:9px;color:#ffffff88;">
+      <!-- Nav -->
+      <div style="background:#0d1421;border:1px solid #00d4ff22;border-radius:4px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="color:#00d4ff;font-weight:bold;font-size:10px;">● A股情绪监控</span>
+        <div style="display:flex;gap:8px;">
+          <span style="color:#00d4ff88;font-size:8px;border-bottom:1px solid #00d4ff;">总览</span>
+          <span style="color:#ffffff44;font-size:8px;">资金流</span>
+          <span style="color:#ffffff44;font-size:8px;">技术面</span>
+        </div>
+      </div>
+      <!-- Hero indicator -->
+      <div style="background:linear-gradient(135deg,#00d4ff11,#39d35311);border:1px solid #00d4ff33;border-radius:6px;padding:10px;text-align:center;margin-bottom:8px;">
+        <div style="color:#00d4ff;font-size:22px;font-weight:bold;">72</div>
+        <div style="color:#39d353;font-size:9px;font-weight:bold;">贪婪</div>
+        <div style="width:100%;height:4px;background:#ffffff11;border-radius:2px;margin-top:6px;">
+          <div style="width:72%;height:100%;background:linear-gradient(to right,#3b82f6,#39d353,#ff6b35);border-radius:2px;"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:2px;">
+          <span style="color:#3b82f6;font-size:7px;">极度恐惧</span>
+          <span style="color:#ff6b35;font-size:7px;">极度贪婪</span>
+        </div>
+      </div>
+      <!-- 2 col grid -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <div style="background:#ffffff06;border:1px solid #ffffff11;border-radius:4px;padding:7px;">
+          <div style="color:#fb923c;font-size:7px;margin-bottom:4px;">指数涨跌</div>
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <div style="display:flex;justify-content:space-between;"><span style="color:#ffffff66;font-size:7px;">上证</span><span style="color:#ff6b35;font-size:8px;font-weight:bold;">+1.23%</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:#ffffff66;font-size:7px;">深证</span><span style="color:#ff6b35;font-size:8px;font-weight:bold;">+0.87%</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:#ffffff66;font-size:7px;">创业板</span><span style="color:#ff6b35;font-size:8px;font-weight:bold;">+1.45%</span></div>
+          </div>
+        </div>
+        <div style="background:#ffffff06;border:1px solid #ffffff11;border-radius:4px;padding:7px;">
+          <div style="color:#a78bfa;font-size:7px;margin-bottom:4px;">北向资金</div>
+          <div style="color:#39d353;font-size:12px;font-weight:bold;">+17.8亿</div>
+          <div style="color:#ffffff44;font-size:7px;">沪 +23.4 深 -5.6</div>
+        </div>
+        <div style="background:#ffffff06;border:1px solid #ffffff11;border-radius:4px;padding:7px;">
+          <div style="color:#60a5fa;font-size:7px;margin-bottom:4px;">涨跌停</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="color:#ff6b35;font-size:11px;font-weight:bold;">87↑</span>
+            <span style="color:#ffffff33;font-size:7px;">vs</span>
+            <span style="color:#39d353;font-size:11px;font-weight:bold;">12↓</span>
+          </div>
+        </div>
+        <div style="background:#ffffff06;border:1px solid #ffffff11;border-radius:4px;padding:7px;">
+          <div style="color:#34d399;font-size:7px;margin-bottom:4px;">RSI(14)</div>
+          <div style="color:#34d399;font-size:12px;font-weight:bold;">58.3</div>
+          <div style="color:#ffffff44;font-size:7px;">中性偏多</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — 核心指标突出 + 分页</h3>
+      <p>恐贪指数作为主视觉中心，顶部 Tab 切换「总览/资金流/技术面」。层次清晰，重点突出。</p>
+    </div>
+  </div>
+
+</div>
